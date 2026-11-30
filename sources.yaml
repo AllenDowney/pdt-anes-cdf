@@ -43,6 +43,11 @@ sources:
       version of the Cumulative Data File from https://electionstudies.org/ (anes_timeseries_cdf_stata_20260205.zip), unzip it,
       and gzip the .dta to data/raw/.
     fetched_on: "2026-02-04"
+    note: >
+      The date shown as fetched is the time stamp inside the Stata file (2026-02-04 13:20), which ANES
+      saved the day before the version's date; the file's name and the codebook date
+      this version February 5, 2026. The copy was kept with an earlier project, and the
+      day it was downloaded wasn't recorded.
     sha256: 3868d78da7324c64d4ac11e2d34bfb4d2f37c7babb8eed700c4bda0c538ad09d
     bytes: 30932003
   - id: anes-terms-pages

@@ -1,14 +1,25 @@
 standard_version: "0.1"
 id: anes-cdf
 title: ANES Time Series Cumulative Data File
+short_title: ANES CDF
 kind: survey   # STANDARD.md §2.1: survey, administrative or portal
 publisher:
   name: American National Election Studies
+  short_name: ANES
   url: https://electionstudies.org/
 url: https://electionstudies.org/data-center/anes-time-series-cumulative-data-file/
+scope: "selected for research on partisanship, ideology, feelings toward groups and parties, vote choice and religion, and on opinions about abortion, gay rights, the death penalty, government health insurance and aid to Black Americans, with the study year, the respondent ID and the weights"
 description: >
-  Questions asked in three or more ANES Time Series studies, pooled into one
-  file covering 1948 to 2024, with harmonized codes.
+  The ANES Time Series Cumulative Data File pools questions from the American
+  National Election Studies' Time Series studies, 1948 to 2024, into one file.
+  ANES's codebook says a variable almost always represents a question asked in
+  three or more studies, recoded to be consistent over time, so its codes can
+  differ from those in each study's own file. It warns that question wording
+  has varied, that its notes on the differences may be incomplete, and that a
+  question's place in the interview can differ between years, with unknown and
+  possibly large effects. Each row is a respondent in one study year. In
+  presidential years most respondents were interviewed before and after the
+  election.
 citation: >
   American National Election Studies. 2026. ANES Time Series Cumulative Data
   File [dataset and documentation]. February 5, 2026 version.
@@ -16,14 +27,24 @@ citation: >
 terms:
   url: https://electionstudies.org/data-center/
   summary: >
-    ANES's terms of use (Data Center page) say to use the data only for research
-    or statistical purposes, make no use of respondents' identities, and cite
-    ANES data and documentation. The FAQ says ANES public release datasets are
-    public goods and that datasets created from them may be disseminated, with a
-    link back to the original ANES dataset; restricted-use data may not. No login
-    is needed to download. The pages don't address mirroring the original files
-    or codebook, or LLM processing; Allen Downey decided both may ship. Copies of
-    the pages are source anes-terms-pages.
+    ANES's terms of use, on its Data Center page, ask users to use the datasets
+    solely for research or statistical purposes and not to investigate specific
+    respondents; to make no use of the identity of any respondent discovered, and
+    to tell ANES of any such discovery; and to cite ANES data and documentation,
+    sending ANES citations of published work. Users acknowledge that ANES and its
+    funders bear no responsibility for uses of the data or for inferences drawn
+    from them. ANES's FAQ says its public release
+    datasets are public goods: datasets created from them may be disseminated,
+    with a link back to the original ANES dataset; restricted-use datasets may
+    not. No login is needed to download. pdt-anes-cdf keeps copies of the pages,
+    saved on 2026-11-19.
+  basis: >
+    The converted data file and the records are datasets created from ANES's
+    public release data, which ANES's FAQ says may be disseminated with a link
+    back to the original dataset; pdt-anes-cdf's About page and README link to
+    ANES's page for the cumulative file. The records quote the codebook's question
+    text, labels and notes, and ANES's pages don't address quoting the codebook,
+    so that part rests on pdt-anes-cdf's decision, not on ANES's terms.
   data: ship
   documentation: ship
   metadata: ship
@@ -42,18 +63,39 @@ dimensions:
     note: In presidential years most studies interview before and after the election.
   mode:
     label: mode
-    note: Face-to-face, telephone (2000) and web (2012 on).
+    note: >
+      Mostly face-to-face until 2008, with some interviews by telephone in 1984 and in 1992-2002
+      (from the Sources of VCF0017, "Mode of Interview", which pdt-anes-cdf doesn't cover);
+      face-to-face and web samples in 2012 and 2016; web, phone and video in 2020; web,
+      face-to-face, video and phone in 2024 (the codebook's table of sample sizes).
 releases:
   - id: "20260205"
     label: ANES Time Series Cumulative Data File, February 5, 2026 version
     date: "2026-02-05"
     status: current
-    sources: [anes-cdf-codebook-html, anes-cdf-stata]
+    sources: [anes-cdf-codebook-html, anes-cdf-stata, anes-updates, anes-cdf-errata]
     design:
       weights: [VCF0009z, VCF0009x, VCF0009y]
       note: >
-        The codebook's labels: VCF0009z "CDF Weight: 1970 type 0 - 2012,2016,2020,2024 full sample",
-        VCF0009x "... 2012,2016,2024 FTF sample", VCF0009y "... 2012,2016,2024 Web sample". Each refers
-        to the codebook's appendix "WEIGHTS IN THE CUMULATIVE DATA FILE" (a separate document, not in
-        sources.yaml). The CDF has no stratum or PSU variables. Not in this slice: VCF0010x-z and
-        VCF0011x-z (the weights for 1970 types 1 and 2) and VCF9999 (post-election weight).
+        VCF0009z weights the full sample. By the codebook's labels, VCF0009x and VCF0009y weight the
+        face-to-face and the web samples of 2012, 2016 and 2024; their Sources lists leave out 2020.
+        In the data (February 5, 2026 version, checked 2026-11-29), the three are equal in every year
+        but 2012, 2016, 2020 and 2024. In 2020 VCF0009x and VCF0009y are empty. In 2012 and 2016 they give the other
+        sample's respondents weight 0, and in 2024 they leave them empty.
+        In 17 years (1948-1956, 1962-1972 and 1978-1990) every respondent has weight 1.0, so these years
+        are unweighted; the codebook's table of sample sizes gives no weighted N for them.
+        1970 is one of these years: there VCF0009z is the weight for what the codebook calls "type 0"
+        variables, and VCF0010x-z and VCF0011x-z (not covered here) are the weights for its "type 1"
+        and "type 2" variables.
+        The codebook says the weights from 1992 on are post-stratified and centered to a mean of 1.
+        In the data, a year's weights sum to its number of respondents, or within 0.2% of it,
+        except in 1958, 1960 and 1974, when they sum to the weighted Ns in the codebook's table (1,822,
+        1,954 and 2,523). For 1976 the table gives a weighted N of 2,869.5, but in the data the 1976
+        weights sum to 2,248, the number of respondents; pdt-anes-cdf hasn't found why, so 1976 weighted
+        totals from this file won't reproduce the codebook's table.
+        The codebook explains the weights in an appendix, "Weights in the Cumulative Data File", which
+        pdt-anes-cdf doesn't have. ANES's FAQ says to always use the weights to generalize results to
+        the population, and refers to its technical report "How to Analyze ANES Survey Data".
+        The codebook lists no stratum variable. Its only sampling variable is VCF0170b, "Sampling
+        PSU-county code 1964-1976" (not covered here), so for most years this file alone doesn't give
+        standard errors that account for the sample design.

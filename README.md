@@ -2,13 +2,13 @@
 
 Metadata for the [ANES Time Series Cumulative Data File](https://electionstudies.org/) (CDF), built to the [PublicDataToolkit](https://github.com/AllenDowney/PublicDataToolkit) standard.
 
-**Status:** a 32-variable slice of the February 5, 2026 release, built for the PublicDataToolkit spike.
+**Status:** 39 of the file's 1,030 variables, selected for research on partisanship, ideology, feelings toward groups and parties, vote choice and religion, with the study year, the respondent ID and the weights, from the February 5, 2026 version.
 
 The original dataset is the [ANES Time Series Cumulative Data File](https://electionstudies.org/data-center/anes-time-series-cumulative-data-file/) at electionstudies.org. This repository is derived from it and is not produced or endorsed by ANES.
 
 ## What the dataset is
 
-The CDF pools questions asked in three or more American National Election Studies Time Series studies, 1948 to 2024, with codes harmonized across years.
+The CDF pools questions from the American National Election Studies Time Series studies, 1948 to 2024, almost always ones asked in three or more studies, recoded by ANES to be consistent over time.
 
 ## Terms of use
 
@@ -33,6 +33,8 @@ With the sources in `data/raw/` and a PublicDataToolkit checkout next to this re
 
 ```bash
 make build
+make data
+make views
 make check
 ```
 

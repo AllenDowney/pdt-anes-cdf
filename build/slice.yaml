@@ -19,6 +19,32 @@ variables:
   vote: [VCF0702, VCF0704, VCF0704a, VCF0713]
   religion: [VCF0128, VCF0130, VCF0846, VCF0847, VCF0850]
 
+# The codebook's Question entry for these describes the variable (a weight, an ID, the year, a
+# recode of another variable); nobody was asked it.
+# It goes in `description`, not `questions`.
+described_not_asked: [VCF0004, VCF0006, VCF0009x, VCF0009y, VCF0009z, VCF0704a]
+
+# How each of these was produced (STANDARD.md §4.1), a judgment from the codebook's labels
+# and notes: VCF0704a's note is "See VCF0704", whose major-party votes it keeps.
+variable_type:
+  administrative: [VCF0004, VCF0006]
+  weight: [VCF0009x, VCF0009y, VCF0009z]
+  recode: [VCF0704a]
+variable_type_by:
+  author: Claude (PublicDataToolkit Task 81)
+  date: "2026-11-29"
+  # One note per type: the evidence for that judgment.
+  notes:
+    administrative: >
+      From the codebook's labels: "Year of Study" and "Study Respondent Number: Year-level Case ID".
+      They identify the study and the respondent; nobody was asked them.
+    weight: >
+      From the codebook's labels ("Weight: For 1970 type 0 - ...") and its weights section.
+    recode: >
+      From the codebook's labels and notes. VCF0704a's note is "See VCF0704": in the data it keeps
+      VCF0704's Democratic and Republican votes (1 and 2), codes VCF0704's other votes (3) as 0, and
+      isn't in the 2024 study (checked in the February 5, 2026 file).
+
 measure:
   identifier: [VCF0006]
   weight: [VCF0009x, VCF0009y, VCF0009z]
@@ -40,7 +66,8 @@ availability_added:
     note: >
       The codebook's Sources list names the 16 years with a study weight. In these
       17 other years every respondent has the value 1.0 (checked in the
-      2026-02-05 Stata file), so the weight is defined there and is uniform.
+      2026-02-05 Stata file), so pdt-anes-cdf counts the weight as present there; it weights
+      no one more than anyone else. The codebook's table of sample sizes gives no weighted N for them.
   VCF0009x:
     waves: [1948, 1952, 1954, 1956, 1962, 1964, 1966, 1968, 1970, 1972, 1978, 1980,
             1982, 1984, 1986, 1988, 1990]

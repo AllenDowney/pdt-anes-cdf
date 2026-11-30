@@ -45,7 +45,7 @@ META = ROOT / "metadata"
 
 CODEBOOK = "anes-cdf-codebook-html"
 STATA = "anes-cdf-stata"
-RULE_VERSION = "0.1"
+RULE_VERSION = "0.2"  # anes_text; 0.2 adds the group thermometers' introduction and notes, and more note headings
 MISSING_RULE_VERSION = "0.2"  # anes_missing_types; 0.2 adds questionnaire versions (form B, short form, ...)
 
 # ------------------------------------------------------- codebook blocks
@@ -80,6 +80,17 @@ def parse_codebook(path):
         sections = {s.group(1).lower(): html_to_text(s.group(2)) for s in SECTION_RE.finditer(block)}
         entries[match.group(1)] = sections
     return entries
+
+
+def parse_preamble(path, marker):
+    """Return the sections of the codebook's headerless block whose text contains marker
+    (the group thermometers' introduction and notes, which come before VCF0201)."""
+    text = path.read_text(encoding="utf-8", errors="replace")
+    i = text.find(marker)
+    if i < 0:
+        return {}
+    start, end = text.rfind("<table", 0, i), text.find("</table>", i)
+    return {s.group(1).lower(): html_to_text(s.group(2)) for s in SECTION_RE.finditer(text[start:end])}
 
 
 # --------------------------------------------------------------- rules
@@ -130,7 +141,7 @@ def parse_questions(text):
     return questions
 
 
-NOTE_HEADING = re.compile(r"\s*(GENERAL NOTE:|\b(?:19|20)\d\d(?:\s*[-,]\s*(?:19|20)\d\d)*\s+NOTE:)")
+NOTE_HEADING = re.compile(r"\s*(GENERAL NOTE(?: FOR [A-Z ]+)?:|\b(?:19|20)\d\d(?:\s*[-,]\s*(?:(?:19|20)\d\d|LATER))*\s+NOTE:)")
 
 
 def clean_notes(text):
@@ -195,7 +206,8 @@ def missing_types(label):
     return types, unmatched
 
 
-# Rule anes_phase: a note saying "This is a pre var." or "This is a post var."
+# Rule anes_years_and_phase: the years in the codebook's Sources section, and the phase from a note
+# saying "This is a pre var." or "This is a post var."
 PHASE = re.compile(r"This is a (pre|post) var\b", re.I)
 
 # ---------------------------------------------------------------- build
@@ -234,7 +246,15 @@ def build_variable(name, spec, measure, sections, var_labels, frame):
     if var_labels.get(name):
         record["label"] = var_labels[name]
     if sections.get("question"):
-        record["questions"] = parse_questions(sections["question"])
+        if name in spec.get("described_not_asked", []):
+            # For the weights, the IDs and the year, the codebook's Question entry describes the
+            # variable ("Case identification number"); nobody was asked it.
+            record["description"] = " ".join(q["text"] for q in parse_questions(sections["question"]))
+        else:
+            record["questions"] = parse_questions(sections["question"])
+    for vtype, names in (spec.get("variable_type") or {}).items():
+        if name in names:
+            record["variable_type"] = vtype
     if len(numbers):
         record["storage_type"] = "integer" if (numbers % 1 == 0).all() else "float"
     if name in measure:
@@ -305,25 +325,43 @@ def build_variable(name, spec, measure, sections, var_labels, frame):
         record["availability"] = [{"wave": y, **({"phase": phase.group(1).lower()} if phase else {})} for y in years]
     if sections.get("notes"):
         record["notes"] = clean_notes(sections["notes"])
+    if "group_notes" in sections:
+        intro = "\n".join(f"{q['note']}: {q['text']}" if q.get("note") else q["text"]
+                           for q in parse_questions(sections["group_intro"].replace("GROUP THERMOMETER INTRO", "")))
+        record["notes"] += ("\n\nThe codebook's introduction to the group thermometers, by year:\n" + intro
+                            + "\n\nThe codebook's notes for all group thermometers:\n"
+                            + clean_notes(sections["group_notes"]))
     record["source_location"] = {"source": CODEBOOK, "anchor": name}
 
     fields = {"label": {"origin": "data_file", "source": STATA}}
+    if "description" in record:
+        fields["description"] = {"origin": "rule", "rule": "anes_text", "rule_version": RULE_VERSION, "source": CODEBOOK,
+                                 "note": "The codebook's Question entry, which for this variable describes it; "
+                                         "nobody was asked it. Layout line breaks removed."}
+    if "variable_type" in record:
+        by = dict(spec.get("variable_type_by") or {})
+        notes = by.pop("notes", {})
+        fields["variable_type"] = {**hand, **by, **({"note": notes[record["variable_type"]]}
+                                                      if record["variable_type"] in notes else {})}
     if "questions" in record:
         fields["questions"] = {"origin": "rule", "rule": "anes_text", "rule_version": RULE_VERSION, "source": CODEBOOK,
                                "note": "Codebook text with layout line breaks removed; split into wordings at "
                                        "year or mode headings."}
     if "notes" in record:
         fields["notes"] = {"origin": "rule", "rule": "anes_text", "rule_version": RULE_VERSION, "source": CODEBOOK,
-                           "note": "Codebook notes with layout line breaks removed."}
+                           "note": "Codebook notes with layout line breaks removed."
+                                   + (" The group thermometers' introduction and notes are copied from the "
+                                      "codebook's entry before VCF0201, which this note points to."
+                                      if "group_notes" in sections else "")}
     if "storage_type" in record:
         fields["storage_type"] = {"origin": "rule", "rule": "storage_type_from_values", "rule_version": RULE_VERSION,
-                                  "source": STATA, "note": "integer if every value in the data is whole, else float."}
+                                  "source": STATA, "note": "Whole numbers if every value in the data is whole; otherwise numbers with decimals."}
     if "measure" in record:
         fields["measure"] = hand
     if "valid_range" in record and not rng:
         fields["valid_range"] = {"origin": "data_file", "source": STATA, "note": "Min and max of the values that occur."}
     if phase:
-        fields["availability"] = {"origin": "rule", "rule": "anes_phase", "rule_version": RULE_VERSION,
+        fields["availability"] = {"origin": "rule", "rule": "anes_years_and_phase", "rule_version": RULE_VERSION,
                                   "source": CODEBOOK,
                                   "note": "Years from the Sources section; phase from 'This is a pre/post var' in the notes."}
     if added:  # an entry may name its own author, when it isn't the slice's author
@@ -352,12 +390,17 @@ def check_availability(record, frame):
 def main():
     spec, names, measure = load_slice()
     codebook = parse_codebook(RAW / "anes_cdf_codebook_20260205.html")
+    thermometers = parse_preamble(RAW / "anes_cdf_codebook_20260205.html", "GROUP THERMOMETER INTRO")
     var_labels, frame = load_stata(names)
     absent = [n for n in names if n not in codebook]
 
     records, notes, c5 = [], [], []
     for name in names:
-        record, report = build_variable(name, spec, measure, codebook.get(name, {}), var_labels, frame)
+        sections = codebook.get(name, {})
+        if "notes preceding VCF0201" in sections.get("notes", "").replace("\n", " "):
+            sections = {**sections, "group_intro": thermometers.get("question", ""),
+                        "group_notes": thermometers.get("notes", "")}
+        record, report = build_variable(name, spec, measure, sections, var_labels, frame)
         records.append(record)
         notes.extend(report)
         if name not in {"VCF0004", "VCF0006", "VCF0009z"}:
