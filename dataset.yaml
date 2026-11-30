@@ -39,18 +39,21 @@ terms:
     not. No login is needed to download. pdt-anes-cdf keeps copies of the pages,
     saved on 2026-11-19.
   basis: >
-    The converted data file and the records are datasets created from ANES's
-    public release data, which ANES's FAQ says may be disseminated with a link
-    back to the original dataset; pdt-anes-cdf's About page and README link to
-    ANES's page for the cumulative file. The records quote the codebook's question
-    text, labels and notes, and ANES's pages don't address quoting the codebook,
-    so that part rests on pdt-anes-cdf's decision, not on ANES's terms.
+    ANES's FAQ answers "Can I
+    disseminate datasets that I have created using ANES data?" with "Yes, ANES
+    public release datasets are public goods. We ask that users provide a link
+    back to the original ANES dataset from which your own variables were
+    derived." The converted data file and the records, including the codebook
+    text they quote, are datasets created from ANES's public release data, so
+    the FAQ covers them. pdt-anes-cdf meets the link-back condition: its README,
+    home page and About page link to ANES's page for the cumulative file, and
+    each record names the codebook entry it comes from.
   data: ship
   documentation: ship
   metadata: ship
   llm_processing: allowed
   reviewed_by: Allen Downey
-  reviewed_on: "2026-11-19"
+  reviewed_on: "2026-11-29"
 naming:
   case: upper
   note: Names are VCF plus four digits, sometimes with a lowercase suffix (VCF0006a).
@@ -74,6 +77,15 @@ releases:
     date: "2026-02-05"
     status: current
     sources: [anes-cdf-codebook-html, anes-cdf-stata, anes-updates, anes-cdf-errata]
+    note: >
+      ANES's codebook, "Current Release (February 5, 2026 Version)": "The current release
+      (2026-2-5) of the ANES Cumulative Data File includes the following updates: 1) Revised
+      missing data codes from the 2024 data for variables VCF0101, VCF0102, and VCF0205.
+      2) Nineteen cases from the 2024 data were corrected in variable VCF0128 (major religion
+      group). 3) Variable VCF0212 was initially updated with the incorrect source variable from
+      the 2024 Time Series data; this variable has been corrected. 4) No additional variables
+      have been updated with 2024 data in the current release (2026-2-5)." VCF0101, VCF0128 and
+      VCF0212 are among the variables pdt-anes-cdf covers.
     design:
       weights: [VCF0009z, VCF0009x, VCF0009y]
       note: >
