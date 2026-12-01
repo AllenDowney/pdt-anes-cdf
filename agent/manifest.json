@@ -1,7 +1,7 @@
 {
- "pdt_version": "0.2.9",
- "inputs_sha256": "645161167f94785555830140c84409842dc8f2fd4d35a358e308db9ea0ebe1c4",
- "generator_sha256": "66a2234668c0ed9c3571650d832d9a37d624782b219ce67d24fcb7c8c2df62b0",
+ "pdt_version": "0.2.15",
+ "inputs_sha256": "928cc8db308f7d0a93d3fd910bae8d26ba9a9a31f40a9ef5c59afe5376aa3336",
+ "generator_sha256": "ef7c7df8b70c95d45792d6ad99e229093f75c627052a969f8c0c18056666a868",
  "dataset": "anes-cdf",
  "max_tokens": 20000,
  "shards": [
@@ -28,7 +28,7 @@
      "path": "shards/table/20260205.part1.jsonl",
      "form": "jsonl",
      "variables": 22,
-     "tokens": 19150
+     "tokens": 19151
     },
     {
      "path": "shards/table/20260205.part2.jsonl",
@@ -119,5 +119,12 @@
    ]
   }
  ],
- "release_shards": 12
+ "release_shards": 12,
+ "using": [
+  "USING.md",
+  ".github/ISSUE_TEMPLATE/config.yml",
+  ".github/ISSUE_TEMPLATE/data-problem.yml",
+  ".github/ISSUE_TEMPLATE/link-problem.yml",
+  ".github/ISSUE_TEMPLATE/request.yml"
+ ]
 }

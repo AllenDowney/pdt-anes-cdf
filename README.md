@@ -16,6 +16,8 @@ ANES asks users to use its data only for research or statistical purposes, to ma
 
 ## How to get the data
 
+Start with [`USING.md`](USING.md): install the shared library and `load` variables by name, every release stacked, with a report of where each column came from.
+
 Download the CDF from [electionstudies.org](https://electionstudies.org/) in a browser (no login needed); [`sources.yaml`](sources.yaml) gives the files and checksums. The site blocks scripted downloads.
 
 ## The metadata
