@@ -1,7 +1,7 @@
 {
- "pdt_version": "0.4.1",
+ "pdt_version": "0.4.2",
  "inputs_sha256": "066a47fafed9be2ad7bdc760cd1b606e20b779cb79b84ab0277116a349900dab",
- "generator_sha256": "1b0ddb12c6950d0a68a5a8bd7334347977df0b736af5af0dc30ac4dfc03565a9",
+ "generator_sha256": "cc3e2a5bd255a7a81368f454d6ccdd247fbe61ac41fb959dfa1423774bb91512",
  "dataset": "anes-cdf",
  "max_tokens": 20000,
  "shards": [
