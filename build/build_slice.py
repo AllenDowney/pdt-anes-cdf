@@ -377,16 +377,21 @@ def build_variable(name, spec, measure, sections, var_labels, frame):
                                                  f"{', '.join(map(str, added['waves']))} by hand: "
                                                  + " ".join(added["note"].split())}
     # role (STANDARD.md §4.1): a weight the release's design names; otherwise the judgment in
-    # build/slice.yaml (roles, with the reasons in roles_by); otherwise an answer, when the codebook
-    # gives the question asked. The schema has no provenance entry for role, so the reasons stay
-    # in build/slice.yaml.
+    # build/slice.yaml (roles, with reasons in roles_by); otherwise an answer, when the codebook
+    # gives the question asked.
     hand_roles = {v: role for role, names in (spec.get("roles") or {}).items() for v in names}
+    rule = {"origin": "rule", "rule": "anes_role", "rule_version": "0.1"}
     if name in design_weights(spec["release"]):
         record["role"] = "weight"
+        fields["role"] = {**rule, "note": "Named in the release's design weights (dataset.yaml)."}
     elif name in hand_roles:
         record["role"] = hand_roles[name]
+        by = dict(spec.get("roles_by") or {})
+        notes = by.pop("notes", {})
+        fields["role"] = {"origin": "hand", **by, **({"note": " ".join(notes[name].split())} if name in notes else {})}
     elif "questions" in record:
         record["role"] = "answer"
+        fields["role"] = {**rule, "note": "The codebook gives the question asked (its Question entry)."}
     record["provenance"] = {"record": {"origin": "publisher", "source": CODEBOOK}, "fields": fields}
     return record, report
 

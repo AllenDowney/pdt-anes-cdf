@@ -1,7 +1,7 @@
 {
- "pdt_version": "0.4.0",
- "inputs_sha256": "cf0078ba8a48610ef603a7a55a1a953868844c079622afe54acdecef364a9c7b",
- "generator_sha256": "e843f153432dd2d3b1c42ea05ecdd7c6f08e2404597e69466196f25343d97250",
+ "pdt_version": "0.4.1",
+ "inputs_sha256": "066a47fafed9be2ad7bdc760cd1b606e20b779cb79b84ab0277116a349900dab",
+ "generator_sha256": "1b0ddb12c6950d0a68a5a8bd7334347977df0b736af5af0dc30ac4dfc03565a9",
  "dataset": "anes-cdf",
  "spec": "0.1.0",
  "files": [
@@ -12,7 +12,7 @@
   "20260205": {
    "release_version": 1,
    "variables": 39,
-   "provenance_fields": 240,
+   "provenance_fields": 279,
    "availability": 732,
    "corrections": 12,
    "open_ranges": 2,
