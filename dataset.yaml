@@ -77,6 +77,7 @@ releases:
     date: "2026-02-05"
     status: current
     kind: cumulative   # one file stacking 33 study years, 1948-2024, in VCF0004 (ANES's cumulative file)
+    key: [VCF0004, VCF0006]   # VCF0006 is a "Year-level Case ID", unique only within a study year
     sources: [anes-cdf-codebook-html, anes-cdf-stata, anes-updates, anes-cdf-errata]
     note: >
       ANES's codebook, "Current Release (February 5, 2026 Version)": "The current release
