@@ -86,3 +86,38 @@ availability_added:
       As for VCF0009z: in these 17 years every respondent has the value 1.0 (checked
       in the 2026-02-05 Stata file). In 2020 every value is missing, and in 2024 the
       face-to-face respondents' are.
+
+# role (STANDARD.md §4.1) where the build can't tell it: the build gives `weight` to the
+# design's weights and `answer` to variables with question text, and these override the latter.
+roles:
+  identifier: [VCF0004, VCF0006]
+  observed: [VCF0104]
+  recode: [VCF0101, VCF0128, VCF0130, VCF0301, VCF0704a, VCF0713, VCF0876a, VCF0877a, VCF9237]
+roles_by:
+  author: Claude (PublicDataToolkit Task 82)
+  date: "2026-12-02"
+  notes:
+    VCF0004: The study year; with VCF0006 it identifies a row (VCF0006 is unique only within a year).
+    VCF0006: The respondent's case ID within a study year (the codebook's label, "Year-level Case ID").
+    VCF0104: >
+      The codebook: "Coded by interviewer"; from 2016 the respondent's self-description. The
+      codebook's Question entry, "Respondent gender", describes it.
+    VCF0101: >
+      The codebook: age variables "were created by computing R's age from his/her given date of
+      birth"; before 1964 "a coded staff summary".
+    VCF0128: >
+      The codebook: "collapsed from the Study variable summarizing R's religious self-identification,
+      constructed from the complete set of questions asked".
+    VCF0130: >
+      Combines the attendance filter (from 1990, a 'no' is coded 5) and the frequency question, and
+      codes respondents with no religious preference (1970-1988), as the codebook's codes show.
+    VCF0301: >
+      The codebook: "reconstructed" from the initial party identification and the follow-up on
+      strength or leaning, per the ANES memo on the Party Identification Summary.
+    VCF0704a: The codebook's note is "See VCF0704"; it keeps VCF0704's major-party votes (see variable_type).
+    VCF0713: >
+      Combines whether the respondent expects to vote and for whom (code 4: does not intend to vote),
+      as the codebook's codes and notes show.
+    VCF0876a: Combines the favor-or-oppose question and the strength follow-up (codes 1, 2, 4, 5).
+    VCF0877a: Combines the allowed-or-not question and the strength follow-up (codes 1, 2, 4, 5).
+    VCF9237: Combines the favor-or-oppose question (VCF9236) and the strength follow-up (codes 1, 2, 4, 5).

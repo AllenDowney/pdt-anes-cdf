@@ -76,6 +76,7 @@ releases:
     label: ANES Time Series Cumulative Data File, February 5, 2026 version
     date: "2026-02-05"
     status: current
+    kind: cumulative   # one file stacking 33 study years, 1948-2024, in VCF0004 (ANES's cumulative file)
     sources: [anes-cdf-codebook-html, anes-cdf-stata, anes-updates, anes-cdf-errata]
     note: >
       ANES's codebook, "Current Release (February 5, 2026 Version)": "The current release

@@ -233,6 +233,13 @@ def as_code(token):
     return int(token)
 
 
+def design_weights(release):
+    """The weights the release's design names in dataset.yaml."""
+    ds = yaml.safe_load((ROOT / "dataset.yaml").read_text())
+    rel = next(r for r in ds["releases"] if r["id"] == release)
+    return {w if isinstance(w, str) else w["name"] for w in (rel.get("design") or ds.get("design") or {}).get("weights", [])}
+
+
 def build_variable(name, spec, measure, sections, var_labels, frame):
     report = []
     hand = {"origin": "hand", "author": spec["author"], "date": spec["date"]}
@@ -369,6 +376,17 @@ def build_variable(name, spec, measure, sections, var_labels, frame):
         fields["availability"] = {**who, "note": "Years from the codebook's Sources section, plus "
                                                  f"{', '.join(map(str, added['waves']))} by hand: "
                                                  + " ".join(added["note"].split())}
+    # role (STANDARD.md §4.1): a weight the release's design names; otherwise the judgment in
+    # build/slice.yaml (roles, with the reasons in roles_by); otherwise an answer, when the codebook
+    # gives the question asked. The schema has no provenance entry for role, so the reasons stay
+    # in build/slice.yaml.
+    hand_roles = {v: role for role, names in (spec.get("roles") or {}).items() for v in names}
+    if name in design_weights(spec["release"]):
+        record["role"] = "weight"
+    elif name in hand_roles:
+        record["role"] = hand_roles[name]
+    elif "questions" in record:
+        record["role"] = "answer"
     record["provenance"] = {"record": {"origin": "publisher", "source": CODEBOOK}, "fields": fields}
     return record, report
 
