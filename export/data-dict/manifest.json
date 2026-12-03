@@ -1,7 +1,7 @@
 {
- "pdt_version": "0.4.2",
+ "pdt_version": "0.5.0",
  "inputs_sha256": "066a47fafed9be2ad7bdc760cd1b606e20b779cb79b84ab0277116a349900dab",
- "generator_sha256": "cc3e2a5bd255a7a81368f454d6ccdd247fbe61ac41fb959dfa1423774bb91512",
+ "generator_sha256": "276a2da125e2647666ed14e612f61b59be0d6f81dacd0925714bc994e39c11ca",
  "dataset": "anes-cdf",
  "spec": "0.1.0",
  "files": [
